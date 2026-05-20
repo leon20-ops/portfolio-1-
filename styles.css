@@ -1,0 +1,447 @@
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #050505;
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.green-glow {
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-gradient {
+    background: linear-gradient(145deg, rgba(20, 20, 20, 1) 0%, rgba(5, 5, 5, 1) 100%);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    transition: all 0.4s ease;
+}
+
+.card-gradient:hover {
+    border-color: #22c55e;
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px -10px rgba(34, 197, 94, 0.3);
+}
+
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #22c55e;
+    border-radius: 10px;
+}
+
+/* Glass Effect Sharpness */
+.glass {
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+}
+
+/* Header Shrink on Scroll */
+header.scrolled {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+header.scrolled .glass {
+    background: rgba(0, 0, 0, 0.9);
+    border-color: rgba(34, 197, 94, 0.3);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Mobile Link Animations */
+.mobile-nav-item {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+#mobile-overlay.active .mobile-nav-item {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.5s ease forwards;
+}
+
+/* Custom Perspective and Animation for Hero */
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.transform-style-3d {
+    transform-style: preserve-3d;
+}
+
+/* Gradient text animation */
+@keyframes gradient-move {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-move 5s ease infinite;
+}
+
+/* Floating Animation */
+.floating-element {
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0) translateZ(20px);
+    }
+
+    50% {
+        transform: translateY(-15px) translateZ(40px);
+    }
+}
+
+/* Make glass look sharp */
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Animation Utility Classes */
+.reveal-text {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* Glass card shine effect on scroll */
+.glass-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-shine::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    transition: 0.8s;
+}
+
+.glass-shine:hover::after {
+    left: 100%;
+}
+
+/* Update these in your <style> tag */
+
+.hero-text-area h1,
+.hero-text-area p,
+.hero-text-area div {
+    opacity: 0;
+    /* Hidden initially for the entrance animation */
+    will-change: transform, opacity;
+}
+
+/* Make the white text PURE white and the green text GLOW */
+.text-white {
+    color: #ffffff !important;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.text-green-glow {
+    color: #22c55e;
+    text-shadow: 0 0 15px rgba(34, 197, 94, 0.5), 0 0 30px rgba(34, 197, 94, 0.2);
+}
+
+/* Improve paragraph readability - move from gray-400 to gray-200 */
+.hero-description {
+    color: #e5e7eb !important;
+    /* This is tailwind gray-200, much brighter */
+    line-height: 1.6;
+}
+
+/* Image Reveal Effect */
+.about-img-container {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+    transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+#about-portrait {
+    filter: contrast(1.1) brightness(0.9);
+}
+
+/* Background text styling */
+#about-watermark {
+    transform: translateX(10%);
+    transition: transform 0.1s linear;
+}
+
+/* Floating micro-cards */
+.reveal-zoom {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+/* Sharp Glass Cards */
+.service-card {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), border 0.6s ease;
+}
+
+.service-card:hover {
+    border-color: rgba(34, 197, 94, 0.4);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Tag Styles */
+.service-card span {
+    transition: all 0.3s ease;
+}
+
+.service-card:hover span {
+    border-color: rgba(34, 197, 94, 0.3);
+    color: #22c55e;
+}
+
+/* Entrance Animation States */
+.reveal-zoom {
+    opacity: 0;
+    transform: scale(0.8) translateY(50px);
+}
+
+/* 1. Add 3D Perspective to the existing section */
+#services {
+    perspective: 2000px;
+    overflow: visible !important;
+    /* Allow cards to "pop" out of the section */
+}
+
+/* 2. Prepare the cards for high-end 3D movement */
+#services .card-gradient {
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+    background: rgba(20, 20, 20, 0.6) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(34, 197, 94, 0.1);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+/* 3. Add a glow effect to the icons to make them "Sweet & Bright" */
+#services .card-gradient i {
+    filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.5));
+    transition: transform 0.5s ease;
+}
+
+#services .card-gradient:hover i {
+    transform: translateZ(30px) scale(1.2);
+    /* Icon pops out further on hover */
+}
+
+/* Project Image Zoom & Reveal */
+.project-img-container {
+    perspective: 2000px;
+    box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.7);
+}
+
+.project-visual {
+    will-change: transform;
+    transition: filter 0.8s ease;
+}
+
+.group:hover .project-visual {
+    filter: contrast(1.1) brightness(1.1);
+}
+
+/* Background Number Font */
+.project-row .z-0 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Swiper Customization */
+.testimonialSwiper {
+    overflow: visible !important;
+    /* Allows cards to pop out */
+}
+
+.swiper-slide {
+    height: auto !important;
+    /* Syncs height across slides */
+}
+
+/* Kinetic Shadows */
+.reveal-slide-right {
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+.reveal-slide-left {
+    opacity: 0;
+    transform: translateX(50px);
+}
+
+/* Pulse Animation for metrics */
+@keyframes pulse-soft {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+.animate-pulse-soft {
+    animation: pulse-soft 3s infinite ease-in-out;
+}
+
+.contact-card {
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    transform-style: preserve-3d;
+}
+
+#contact-watermark {
+    transform: translateX(-10%);
+    will-change: transform;
+}
+
+.reveal-up {
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+/* Fix Swiper Slide Height to match Grid */
+/* 1. Prevent cutting off: Allow overflow but hide it at the section level */
+/* Fix for Testimonial Mobile Clipping */
+/* --- FIX: PREVENT TESTIMONIAL CLIPPING --- */
+#testimonial {
+    overflow: hidden !important;
+    /* The section holds the overflow */
+}
+
+.testimonialSwiper {
+    /* Allow the cards to "exist" outside the swiper container slightly so they don't clip */
+    overflow: visible !important;
+    width: 100%;
+}
+
+.swiper-slide {
+    height: auto !important;
+    display: flex;
+    /* This padding prevents the card from touching the screen edges */
+    padding: 10px 15px !important;
+    box-sizing: border-box;
+    opacity: 0;
+    /* Hidden by default */
+    transition: opacity 0.4s ease;
+}
+
+.swiper-slide-active,
+.swiper-slide-next,
+.swiper-slide-prev {
+    opacity: 1;
+    /* Only show current and neighboring slides to prevent mess */
+}
+
+/* Ensure the glass card inside fills the slide perfectly */
+.swiper-slide>div {
+    width: 100%;
+    flex: 1;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .testimonialSwiper {
+        /* Shift the whole swiper slightly to center the visible card on mobile */
+        margin-left: 0;
+    }
+}
+
+/* Change this line */
+.reveal,
+.reveal-up {}
+
+/* To this (Add .reveal-zoom) */
+.reveal,
+.reveal-up,
+.reveal-zoom {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+header {
+    max-width: 100vw;
+}
+
+/* Prevent hover/mouse interactions from affecting layout on touch devices */
+@media (max-width: 1024px) {
+
+    .service-card,
+    .contact-card,
+    .group.relative {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    /* Disable the glow effect on mobile to save performance and prevent flickering */
+    .glow-bg {
+        display: none !important;
+    }
+}
+
+/* Ensure buttons don't stay "stuck" in hover state on mobile */
+@media (hover: none) {
+    .card-gradient:hover {
+        transform: none !important;
+    }
+}
